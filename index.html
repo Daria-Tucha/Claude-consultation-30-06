@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Summary · Claude Code · Юлия Сабукевич</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:   #ffffff;
+  --dark:    #111111;
+  --gray1:   #6b7280;
+  --gray2:   #9ca3af;
+  --gray3:   #e5e7eb;
+  --gray4:   #f3f4f6;
+  --green:   #3aab78;
+  --green-d: #237a54;
+  --green-l: #edf7f2;
+}
+
+body {
+  background: var(--white);
+  color: var(--dark);
+  font-family: 'Manrope', -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 860px; margin: 0 auto; padding: 0 40px 120px; }
+
+/* ── Nav ── */
+.topnav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gray3);
+  padding: 14px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.topnav-title { font-size: 13px; font-weight: 600; color: var(--dark); }
+.topnav-meta { font-size: 12px; color: var(--gray2); }
+.topnav-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-right: 8px; vertical-align: middle; }
+
+/* ── Intro ── */
+.intro { padding: 64px 0 56px; border-bottom: 1px solid var(--gray3); }
+.intro-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--gray1); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 28px;
+}
+.intro-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: block; }
+.intro-text {
+  font-size: 26px; font-weight: 400; line-height: 1.5;
+  letter-spacing: -0.01em; color: var(--dark); max-width: 680px;
+  margin-bottom: 36px;
+}
+.intro-text em { font-style: normal; color: var(--green); }
+
+.links-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.link-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 8px;
+  border: 1.5px solid var(--gray3); color: var(--dark);
+  text-decoration: none; transition: border-color 0.2s, color 0.2s;
+}
+.link-btn:hover { border-color: var(--green); color: var(--green); }
+.link-btn-green {
+  background: var(--green); border-color: var(--green); color: var(--white);
+}
+.link-btn-green:hover { background: var(--green-d); border-color: var(--green-d); color: var(--white); }
+.link-icon { font-size: 16px; }
+
+/* ── Deck separator ── */
+.deck-sep { padding: 56px 0 0; }
+.deck-sep-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--gray1); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
+}
+.deck-sep-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: block; }
+.deck-sep-title { font-size: 22px; font-weight: 600; color: var(--dark); margin-bottom: 0; }
+
+/* ══════════════════════════════
+   DECK STYLES (copied from deck.html)
+══════════════════════════════ */
+.hero { padding: 64px 0 56px; border-bottom: 1px solid var(--gray3); }
+.hero-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--gray1); font-weight: 500; margin-bottom: 28px;
+}
+.hero-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: block; }
+.hero h1 {
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 400; line-height: 1.05; letter-spacing: -0.035em;
+  color: var(--dark); margin-bottom: 28px;
+}
+.hero h1 em { font-style: normal; color: var(--green); }
+.hero-sub { font-size: 20px; color: var(--gray1); max-width: 560px; line-height: 1.6; margin-bottom: 40px; }
+.hero-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 20px;
+  border: 1.5px solid var(--gray3); color: var(--gray1);
+}
+.pill-green { border-color: var(--green); color: var(--green); background: var(--green-l); }
+
+.section { padding: 64px 0; border-bottom: 1px solid var(--gray3); }
+.section:last-child { border-bottom: none; }
+
+.section-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--gray1); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px;
+}
+.section-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: block; flex-shrink: 0; }
+
+h2 {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 36px;
+}
+h2 em { font-style: normal; color: var(--green); }
+
+h3 { font-size: 22px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 12px; color: var(--dark); }
+
+.lead { font-size: 19px; color: var(--gray1); line-height: 1.65; margin-bottom: 32px; max-width: 640px; }
+
+hr { border: none; border-top: 1px solid var(--gray3); margin: 40px 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.grid-half { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.grid-24 { display: grid; grid-template-columns: 2fr 3fr; gap: 40px; align-items: start; }
+
+.card { border: 1.5px solid var(--gray3); border-radius: 14px; padding: 28px; background: var(--white); }
+.card-green { border: 1.5px solid #a8dbbf; border-radius: 14px; padding: 28px; background: var(--green-l); }
+.card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray2); margin-bottom: 10px; }
+.card-title { font-size: 18px; font-weight: 600; color: var(--dark); margin-bottom: 8px; line-height: 1.3; }
+.card-body { font-size: 15px; color: var(--gray1); line-height: 1.6; }
+
+.list { list-style: none; }
+.list li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--gray3); font-size: 16px; color: var(--gray1); line-height: 1.55; align-items: flex-start; }
+.list li:last-child { border-bottom: none; }
+.list li .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 7px; }
+.list li .dot-gray { width: 7px; height: 7px; border-radius: 50%; background: var(--gray3); flex-shrink: 0; margin-top: 7px; }
+
+.compare-table { width: 100%; border-collapse: collapse; }
+.compare-table th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray2); padding: 0 0 14px; border-bottom: 1.5px solid var(--gray3); }
+.compare-table th.green { color: var(--green); }
+.compare-table td { padding: 15px 0; font-size: 15px; color: var(--gray1); border-bottom: 1px solid var(--gray3); vertical-align: top; line-height: 1.55; }
+.compare-table td:first-child { width: 20%; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray2); padding-right: 20px; }
+.compare-table td:nth-child(2) { padding-right: 28px; }
+.compare-table td.green { color: var(--green); font-weight: 500; }
+
+.code { font-family: 'SF Mono','Fira Code',monospace; font-size: 13px; background: var(--gray4); border: 1px solid var(--gray3); border-radius: 5px; padding: 2px 8px; color: var(--green-d); }
+.code-block { font-family: 'SF Mono','Fira Code',monospace; font-size: 13px; background: var(--gray4); border: 1px solid var(--gray3); border-radius: 12px; padding: 20px 24px; color: var(--gray1); line-height: 1.9; margin-top: 12px; }
+.kw { color: var(--green); }
+.cm { color: var(--gray2); }
+.str { color: #0f766e; }
+
+.step-badge { width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: var(--white); font-size: 13px; font-weight: 800; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+
+.file-row { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--gray3); align-items: flex-start; }
+.file-row:last-child { border-bottom: none; }
+.file-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+.file-name { font-family: 'SF Mono','Fira Code',monospace; font-size: 13px; color: var(--green-d); font-weight: 600; margin-bottom: 5px; }
+.file-desc { font-size: 15px; color: var(--gray1); line-height: 1.55; }
+
+.mcp-row { display: flex; gap: 18px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--gray3); }
+.mcp-row:last-child { border-bottom: none; }
+.mcp-icon { width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid var(--gray3); background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.mcp-name { font-size: 17px; font-weight: 600; color: var(--dark); }
+.mcp-desc { font-size: 14px; color: var(--gray1); margin-top: 3px; line-height: 1.5; }
+
+.skill-card { border: 1.5px solid var(--gray3); border-radius: 14px; padding: 28px; }
+.skill-cmd { font-family: 'SF Mono','Fira Code',monospace; font-size: 22px; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+.skill-desc { font-size: 15px; color: var(--gray1); line-height: 1.6; }
+
+.check-row { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--gray3); align-items: flex-start; }
+.check-row:last-child { border-bottom: none; }
+.check-box { width: 20px; height: 20px; border: 1.5px solid var(--gray3); border-radius: 6px; flex-shrink: 0; margin-top: 2px; }
+.check-text { font-size: 16px; color: var(--gray1); line-height: 1.5; }
+.check-text strong { color: var(--dark); font-weight: 600; }
+
+.eco-step { display: flex; gap: 16px; align-items: flex-start; }
+.eco-step + .eco-step { margin-top: 20px; }
+.eco-icon { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid var(--gray3); background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.eco-arrow { padding: 6px 0 12px 60px; font-size: 18px; color: var(--gray2); }
+.eco-title { font-size: 16px; font-weight: 600; color: var(--dark); margin-bottom: 3px; }
+.eco-desc { font-size: 14px; color: var(--gray1); line-height: 1.5; }
+
+.block-num { font-size: 96px; font-weight: 300; color: var(--gray3); line-height: 1; letter-spacing: -0.05em; margin-bottom: -8px; }
+
+.mt12 { margin-top: 12px; }
+.mt20 { margin-top: 20px; }
+.mt28 { margin-top: 28px; }
+.mt36 { margin-top: 36px; }
+
+.quote { border-left: 3px solid var(--green); padding-left: 24px; font-size: 18px; color: var(--gray1); line-height: 1.7; font-style: italic; margin: 28px 0; }
+.hl { color: var(--green); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ── Top nav ── -->
+<div class="topnav">
+  <div class="topnav-title"><span class="topnav-dot"></span>Summary · Claude Code</div>
+  <div class="topnav-meta">Юлия Сабукевич · 2026</div>
+</div>
+
+<div class="page">
+
+<!-- ════════════════════════════════
+  ИНТРО
+════════════════════════════════ -->
+<div class="intro">
+  <div class="intro-label">итоги встречи</div>
+  <div class="intro-text">
+    Юля, спасибо за встречу!<br>
+    Надеюсь, вы с <em>Claude Code</em> подружитесь.<br>
+    Лови запись, презу и ссылку на Миро.
+  </div>
+  <div style="margin-bottom: 40px;">
+    <div style="font-size: 12px; color: var(--gray1); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; margin-bottom: 20px;">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:block;flex-shrink:0;"></span>
+      что разобрали на встрече
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0;">
+      <div style="display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid var(--gray3);">
+        <span style="font-size:13px;font-weight:700;color:var(--green);min-width:24px;margin-top:2px;">01</span>
+        <div><div style="font-size:16px;font-weight:600;color:var(--dark);margin-bottom:4px;">Процесс как он есть сейчас</div><div style="font-size:15px;color:var(--gray1);line-height:1.6;">Идеи теряются в сейве Telegram, контент-план в Notion, шлифовка постов в разных чатах. Скилл есть, но не работает — результат непредсказуем.</div></div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid var(--gray3);">
+        <span style="font-size:13px;font-weight:700;color:var(--green);min-width:24px;margin-top:2px;">02</span>
+        <div><div style="font-size:16px;font-weight:600;color:var(--dark);margin-bottom:4px;">Агент vs чат — в чём разница</div><div style="font-size:15px;color:var(--gray1);line-height:1.6;">Контекст хранится в файлах, не в чатике. Не нужно объяснять с нуля каждый раз — агент читает CLAUDE.md и идёт туда, куда нужно.</div></div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid var(--gray3);">
+        <span style="font-size:13px;font-weight:700;color:var(--green);min-width:24px;margin-top:2px;">03</span>
+        <div><div style="font-size:16px;font-weight:600;color:var(--dark);margin-bottom:4px;">Структура хранилища (Obsidian + PARA)</div><div style="font-size:15px;color:var(--gray1);line-height:1.6;">CLAUDE.md, Brand & Voice, Marketing с каналами. Notion через MCP — для командных документов. Obsidian — локально для агента.</div></div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid var(--gray3);">
+        <span style="font-size:13px;font-weight:700;color:var(--green);min-width:24px;margin-top:2px;">04</span>
+        <div><div style="font-size:16px;font-weight:600;color:var(--dark);margin-bottom:4px;">Brand Strategy и TOV для трёх аккаунтов</div><div style="font-size:15px;color:var(--gray1);line-height:1.6;">Один общий TOV + отдельный для Юли, Маши и студии. Составляем через интервью с агентом — загрузить посты из LinkedIn, транскрибации встреч, маркетинговую стратегию.</div></div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid var(--gray3);">
+        <span style="font-size:13px;font-weight:700;color:var(--green);min-width:24px;margin-top:2px;">05</span>
+        <div><div style="font-size:16px;font-weight:600;color:var(--dark);margin-bottom:4px;">Новый workflow для идей</div><div style="font-size:15px;color:var(--gray1);line-height:1.6;">Telegram-бот (BotFather + Railway + Claude API) → summary → backlog в Notion. Голосовые тоже работают через Whisper. Идея попадает в контент-план автоматически.</div></div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:flex-start; padding:18px 0;">
+        <span style="font-size:13px;font-weight:700;color:var(--green);min-width:24px;margin-top:2px;">06</span>
+        <div><div style="font-size:16px;font-weight:600;color:var(--dark);margin-bottom:4px;">Скиллы — с чего начать</div><div style="font-size:15px;color:var(--gray1);line-height:1.6;">Взять одну повторяющуюся задачу (хук, рубрика, шлифовка поста) и создать скилл через skill-creator. Сохранить в README, чтобы не забыть.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="links-row">
+    <a href="https://youtu.be/Qvfp1N1D8zU" target="_blank" class="link-btn link-btn-green">
+      <span class="link-icon">▶</span> Запись встречи
+    </a>
+    <a href="#deck" class="link-btn">
+      <span class="link-icon">📄</span> Презентация
+    </a>
+    <a href="https://miro.com/app/board/uXjVHACx0dA=/?share_link_id=557166580054" target="_blank" class="link-btn">
+      <span class="link-icon">🟦</span> Миро-доска
+    </a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  DECK SEPARATOR
+════════════════════════════════ -->
+<div class="deck-sep" id="deck">
+  <div class="deck-sep-label">презентация</div>
+  <div class="deck-sep-title">Материалы встречи</div>
+</div>
+
+<!-- ════════════════════════════════
+  HERO
+════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-label">консультация · системная работа с ИИ-агентом</div>
+  <h1>Claude<br><em>Code</em></h1>
+  <div class="hero-sub">Хранилище, MCP, скиллы — одна архитектура вместо разрозненных решений</div>
+  <div class="hero-pills">
+    <span class="pill pill-green">Шаг 1 → Хранилище</span>
+    <span class="pill pill-green">Шаг 2 → MCP</span>
+    <span class="pill pill-green">Шаг 3 → Скиллы</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  ПЛАН ВСТРЕЧИ
+════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">план встречи</div>
+  <h2>Что сделаем <em>сегодня</em></h2>
+
+  <div style="display:flex; flex-direction:column; gap:0; margin-top:8px;">
+    <div style="display:flex; gap:28px; align-items:flex-start; padding:28px 0; border-bottom:1px solid var(--gray3);">
+      <div style="font-size:48px; font-weight:300; color:var(--gray3); line-height:1; letter-spacing:-0.04em; min-width:56px;">01</div>
+      <div>
+        <div style="font-size:22px; font-weight:600; color:var(--dark); margin-bottom:8px; line-height:1.2;">Разобрать процесс как он есть сейчас</div>
+        <div style="font-size:16px; color:var(--gray1); line-height:1.6;">Смотрим на то что уже работает — промпты, чатик, скиллы. Что даёт предсказуемый результат, что нет. Откуда берутся идеи, как устроен путь поста от черновика до публикации.</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:28px; align-items:flex-start; padding:28px 0; border-bottom:1px solid var(--gray3);">
+      <div style="font-size:48px; font-weight:300; color:var(--gray3); line-height:1; letter-spacing:-0.04em; min-width:56px;">02</div>
+      <div>
+        <div style="font-size:22px; font-weight:600; color:var(--dark); margin-bottom:8px; line-height:1.2;">Определить где будет жить хранилище</div>
+        <div style="font-size:16px; color:var(--gray1); line-height:1.6;">Notion остаётся + MCP, или переезд в Obsidian, или параллельно. Выбираем вариант под твои задачи и то как устроена работа с командой.</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:28px; align-items:flex-start; padding:28px 0; border-bottom:1px solid var(--gray3);">
+      <div style="font-size:48px; font-weight:300; color:var(--gray3); line-height:1; letter-spacing:-0.04em; min-width:56px;">03</div>
+      <div>
+        <div style="font-size:22px; font-weight:600; color:var(--dark); margin-bottom:8px; line-height:1.2;">Собрать структуру хранилища</div>
+        <div style="font-size:16px; color:var(--gray1); line-height:1.6;">Что создаём, что переносим из того что есть. CLAUDE.md и TOV файлы — разбираем что в них идёт. Договариваемся как наполняем и поддерживаем в порядке.</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:28px; align-items:flex-start; padding:28px 0; border-bottom:1px solid var(--gray3);">
+      <div style="font-size:48px; font-weight:300; color:var(--green); line-height:1; letter-spacing:-0.04em; min-width:56px;">04</div>
+      <div>
+        <div style="font-size:22px; font-weight:600; color:var(--dark); margin-bottom:8px; line-height:1.2;">MCP — подключить нужные сервисы</div>
+        <div style="font-size:16px; color:var(--gray1); line-height:1.6;">Notion, браузер для LinkedIn, Calendar. Расставляем приоритеты и подключаем то что даст результат прямо сейчас.</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:28px; align-items:flex-start; padding:28px 0;">
+      <div style="font-size:48px; font-weight:300; color:var(--green); line-height:1; letter-spacing:-0.04em; min-width:56px;">05</div>
+      <div>
+        <div style="font-size:22px; font-weight:600; color:var(--dark); margin-bottom:8px; line-height:1.2;">Скиллы — упаковать повторяющиеся процессы</div>
+        <div style="font-size:16px; color:var(--gray1); line-height:1.6;">Определяем первые скиллы под твои задачи: /post, /repack, /ideas. Разбираем как их создать и с чего начать.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  СИТУАЦИЯ
+════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">где ты сейчас</div>
+  <h2>Инструменты есть.<br><em>Системы нет.</em></h2>
+  <ul class="list">
+    <li><span class="dot"></span><span>Claude Code уже используешь для доков и ботиков — агентный режим знаком</span></li>
+    <li><span class="dot"></span><span>Пишешь LinkedIn для себя, кофаундера и студии — три голоса, один инструмент без порядка</span></li>
+    <li><span class="dot"></span><span>Где-то промпт, где-то чатик, где-то скилл — но им не пользуешься. Результат непредсказуем</span></li>
+    <li><span class="dot-gray"></span><span style="color:var(--gray2);">База знаний в Notion — нужно решить как с ней работает агент</span></li>
+  </ul>
+  <div class="card-green mt28">
+    <div class="card-body" style="color:var(--dark); font-size:17px;">
+      Цель консультации: собрать всё что есть в одну архитектуру — чтобы агент работал предсказуемо без объяснений каждый раз заново
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  БЛОК 01 · АГЕНТ
+════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">блок 01</div>
+  <div class="block-num">01</div>
+  <h2>Что такое<br><em>агент</em></h2>
+  <div class="lead">И чем он отличается от чата с Claude</div>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Claude.ai Chat</th>
+        <th class="green">Claude Code (агент)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Как работает</td><td>Ты пишешь → он отвечает → ты копируешь</td><td class="green">Ты ставишь задачу → он планирует и делает сам</td></tr>
+      <tr><td>Файлы</td><td>Только то что вставишь в чат</td><td class="green">Всё хранилище целиком, сам читает нужное</td></tr>
+      <tr><td>Память</td><td>Нет — каждый раз с нуля</td><td class="green">CLAUDE.md — постоянная память о тебе</td></tr>
+      <tr><td>Повтор</td><td>Промпт каждый раз</td><td class="green">Скиллы — упакованные процессы, /команда</td></tr>
+      <tr><td>Данные</td><td>Только если вставишь текстом</td><td class="green">MCP — Notion, Gmail, Календарь напрямую</td></tr>
+    </tbody>
+  </table>
+  <div class="quote mt28">«Агент — система, в которой LLM самостоятельно управляет своими процессами и использованием инструментов, сохраняя контроль над тем, как решает задачу» — Anthropic</div>
+  <ul class="list">
+    <li><span class="dot"></span><span>Читает и пишет файлы сам — без инструкции на каждый шаг</span></li>
+    <li><span class="dot"></span><span>Планирует шаги задачи, может откатиться и переделать</span></li>
+    <li><span class="dot"></span><span>Терминал — просто текстовый интерфейс вместо кнопок</span></li>
+    <li><span class="dot"></span><span>Осваиваешь подход, а не конкретный инструмент — принципы те же в Codex, Cursor, Copilot</span></li>
+  </ul>
+</div>
+
+<!-- ════════════════════════════════
+  БЛОК 02 · ЭКОСИСТЕМА
+════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">блок 02</div>
+  <div class="block-num">02</div>
+  <h2><em>Экосистема</em></h2>
+  <div class="lead">Obsidian + Cursor + Claude Code — или без Cursor</div>
+  <div class="grid-half">
+    <div>
+      <div class="card-label">Вариант А · полный стек</div>
+      <div class="mt12">
+        <div class="eco-step"><div class="eco-icon">📦</div><div><div class="eco-title">Obsidian</div><div class="eco-desc">хранилище знаний, Markdown файлы локально</div></div></div>
+        <div class="eco-arrow">↓</div>
+        <div class="eco-step"><div class="eco-icon">⬛</div><div><div class="eco-title">Cursor</div><div class="eco-desc">редактор со встроенным терминалом</div></div></div>
+        <div class="eco-arrow">↓</div>
+        <div class="eco-step"><div class="eco-icon">🤖</div><div><div class="eco-title">Claude Code</div><div class="eco-desc">агент в терминале Cursor</div></div></div>
+      </div>
+      <div class="pill pill-green" style="margin-top:20px;">рекомендован</div>
+    </div>
+    <div>
+      <div class="card-label">Вариант Б · минимальный</div>
+      <div class="mt12">
+        <div class="eco-step"><div class="eco-icon">📦</div><div><div class="eco-title">Obsidian</div><div class="eco-desc">хранилище знаний, Markdown файлы</div></div></div>
+        <div class="eco-arrow">↓</div>
+        <div class="eco-step"><div class="eco-icon">🖥</div><div><div class="eco-title">Терминал + Claude Code</div><div class="eco-desc">любой терминал, папка-хранилище</div></div></div>
+      </div>
+      <div style="margin-top:20px; font-size:14px; color:var(--gray2);">Если не хочется Cursor — работает так же</div>
+    </div>
+  </div>
+  <hr>
+  <h3>Твоя база в Notion — что с ней</h3>
+  <div class="grid-3 mt20">
+    <div class="card"><div class="card-label">Вариант 1</div><div class="card-title">Notion + MCP</div><div class="card-body">Подключаем Notion через MCP — агент читает базу напрямую. База остаётся там где есть.</div><div class="pill pill-green" style="margin-top:16px;">меньше переходный период</div></div>
+    <div class="card"><div class="card-label">Вариант 2</div><div class="card-title">Переезд в Obsidian</div><div class="card-body">Экспорт из Notion в Markdown. Агент видит всё напрямую без MCP.</div><div class="pill" style="margin-top:16px;">глубже, нужен переезд</div></div>
+    <div class="card"><div class="card-label">Вариант 3</div><div class="card-title">Параллельно</div><div class="card-body">Notion для команды, Obsidian для контентного хранилища агента.</div><div class="pill" style="margin-top:16px;">два инструмента</div></div>
+  </div>
+  <div class="card-green mt20"><div class="card-body" style="color:var(--dark);">Выбираем вместе — зависит от того, насколько критична командная работа в Notion</div></div>
+</div>
+
+<!-- ════════════════════════════════
+  ШАГ 1 · ХРАНИЛИЩЕ
+════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">шаг 01</div>
+  <div class="block-num">03</div>
+  <h2>Хранилище<br>и <em>контекст</em></h2>
+  <div class="lead">База знаний, которую агент видит и понимает</div>
+  <div class="grid-24">
+    <div>
+      <div class="card-green"><div class="card-body" style="color:var(--dark); font-size:17px; line-height:1.65;">Контекст — это всё, что модель <span class="hl">видит в момент ответа</span></div></div>
+      <div style="margin-top:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--gray3); font-size:15px;"><span style="color:var(--gray1);">CLAUDE.md</span><span class="code">всегда</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--gray3); font-size:15px;"><span style="color:var(--gray1);">Файлы хранилища</span><span class="code">по запросу</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--gray3); font-size:15px;"><span style="color:var(--gray1);">Твой промпт</span><span class="code">каждый раз</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; font-size:15px;"><span style="color:var(--gray1);">История сессии</span><span class="code">до /compact</span></div>
+      </div>
+    </div>
+    <div>
+      <ul class="list">
+        <li><span class="dot"></span><span>Контекст дашь только ты — агент не знает твой проект и стиль</span></li>
+        <li><span class="dot"></span><span>Чем точнее контекст — тем меньше угадывания и переделок</span></li>
+        <li><span class="dot"></span><span>Собрала один раз — переиспользуешь в каждой задаче</span></li>
+        <li><span class="dot"></span><span>Не нужно создавать с нуля — возьми то что уже есть</span></li>
+      </ul>
+    </div>
+  </div>
+  <hr>
+  <h3>Структура хранилища</h3>
+  <div class="grid-half mt20">
+    <div>
+      <div class="card-label" style="margin-bottom:10px;">Логика для Юлии</div>
+      <div class="code-block">
+        <div><span class="cm">/vault</span></div>
+        <div style="padding-left:14px;"><span class="kw">├</span> CLAUDE.md</div>
+        <div style="padding-left:14px;"><span class="kw">├</span> 01_Brand</div>
+        <div style="padding-left:28px;"><span class="str">├ tov_self.md</span></div>
+        <div style="padding-left:28px;"><span class="str">├ tov_cofounder.md</span></div>
+        <div style="padding-left:28px;"><span class="str">└ tov_studio.md</span></div>
+        <div style="padding-left:14px;"><span class="kw">├</span> 02_Content</div>
+        <div style="padding-left:28px;"><span class="cm">├ backlog.md</span></div>
+        <div style="padding-left:28px;"><span class="cm">└ archive/</span></div>
+        <div style="padding-left:14px;"><span class="kw">└</span> 03_Meetings</div>
+        <div style="padding-left:28px;"><span class="cm">└ transcripts/</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card-green"><div class="card-body" style="color:var(--dark); font-size:16px; line-height:1.7;">Агенту должно быть <span class="hl">легко найти нужное.</span> Хаос в файлах = агент гадает и ошибается</div></div>
+      <ul class="list mt20">
+        <li><span class="dot"></span><span>Папки по проекту или системе PARA</span></li>
+        <li><span class="dot"></span><span>Один проект — одна папка с контекстом</span></li>
+        <li><span class="dot"></span><span>Попроси агента помочь структурировать</span></li>
+      </ul>
+    </div>
+  </div>
+  <hr>
+  <h3>Главные файлы</h3>
+  <div class="mt20">
+    <div class="file-row"><div class="file-icon">⚙</div><div><div class="file-name">CLAUDE.md</div><div class="file-desc">Главные инструкции агента. Кто ты, что нельзя, как писать, какие файлы читать первыми. Загружается в каждую сессию автоматически.</div></div></div>
+    <div class="file-row"><div class="file-icon">🗣</div><div><div class="file-name">tov_self.md / tov_cofounder.md / tov_studio.md</div><div class="file-desc">Tone of Voice для каждого аккаунта отдельно. Примеры хороших постов, запрещённые приёмы, аудитория, цели площадки.</div></div></div>
+    <div class="file-row"><div class="file-icon">💡</div><div><div class="file-name">backlog.md</div><div class="file-desc">Место куда ты и кофаундер кидаете идеи. Агент читает его, предлагает раскрутить, включает в контент-план.</div></div></div>
+    <div class="file-row"><div class="file-icon">📝</div><div><div class="file-name">transcripts / встреча_YYYY-MM-DD.md</div><div class="file-desc">Транскрибации встреч за неделю. Скилл /ideas проходит по ним и предлагает темы для контента.</div></div></div>
+    <div class="file-row"><div class="file-icon">📊</div><div><div class="file-name">linkedin_analytics_YYYY-MM.md</div><div class="file-desc">Аналитика LinkedIn раз в месяц. Агент делает выводы по удачным формулам и критикует следующий контент-план.</div></div></div>
+  </div>
+  <hr>
+  <h3>Именование файлов</h3>
+  <div class="grid-half mt20">
+    <div>
+      <ul class="list">
+        <li><span class="dot"></span><span>AI ищет файлы по именам — чем понятнее, тем быстрее находит</span></li>
+        <li><span class="dot"></span><span>Через 3 месяца не вспомнишь что в <span class="code">notes_final_v2.md</span></span></li>
+        <li><span class="dot"></span><span>Единый формат = единый язык между тобой и агентом</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card-label" style="margin-bottom:10px;">Формула</div>
+      <div class="card-green" style="text-align:center; padding:20px;"><div style="font-family:'SF Mono','Fira Code',monospace; font-size:14px; color:var(--green-d);">{проект}_{тип}_описание_YYYY-MM-DD.md</div></div>
+      <div class="code-block">
+        <div><span class="kw">content</span>_<span class="str">post</span>_linkedin-ai_2026-06-15.md</div>
+        <div><span class="kw">studio</span>_<span class="str">tov</span>_brand-voice.md</div>
+        <div><span class="kw">meeting</span>_<span class="str">transcript</span>_strategy_2026-06-20.md</div>
+        <div><span class="kw">linkedin</span>_<span class="str">analytics</span>_review_2026-05.md</div>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <h3>CLAUDE.md — главный файл</h3>
+  <div class="grid-half mt20">
+    <div>
+      <ul class="list">
+        <li><span class="dot"></span><span>Кто я: роль, проекты, площадки</span></li>
+        <li><span class="dot"></span><span>Голос: тон, запрещённые слова и клише</span></li>
+        <li><span class="dot"></span><span>Где лежат TOV файлы для каждого аккаунта</span></li>
+        <li><span class="dot"></span><span>Что читать первым при каждом типе задачи</span></li>
+        <li><span class="dot"></span><span>Правила: без корпоративщины, без «осуществлять»</span></li>
+      </ul>
+      <div class="card-green mt20"><div class="card-body" style="color:var(--green-d);">Не создавай вручную — попроси агента собрать через интервью</div></div>
+    </div>
+    <div>
+      <div class="code-block">
+        <div><span class="cm"># Кто я</span></div>
+        <div>Юлия, коофаундер агентства.</div>
+        <div>Пишу контент для 3 LinkedIn аккаунтов.</div>
+        <div>&nbsp;</div>
+        <div><span class="cm"># TOV файлы</span></div>
+        <div><span class="kw">Я:</span> <span class="str">01_Brand/tov_self.md</span></div>
+        <div><span class="kw">Кофаундер:</span> <span class="str">01_Brand/tov_cofounder.md</span></div>
+        <div><span class="kw">Студия:</span> <span class="str">01_Brand/tov_studio.md</span></div>
+        <div>&nbsp;</div>
+        <div><span class="cm"># Запрещено</span></div>
+        <div>«осуществлять», «в рамках»,</div>
+        <div>«на сегодняшний день», эмодзи</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  ШАГ 2 · MCP
+════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">шаг 02</div>
+  <div class="block-num">04</div>
+  <h2><em>MCP</em></h2>
+  <div class="lead">Подключение агента к внешним сервисам</div>
+  <div class="grid-24">
+    <div>
+      <div class="card-green"><div class="card-label">Model Context Protocol</div><div class="card-body" style="color:var(--dark); font-size:16px; line-height:1.7; margin-top:8px;">Открытый стандарт, который соединяет агента с сервисами <span class="hl">там, где живут данные</span> — без копипаста</div></div>
+    </div>
+    <div>
+      <div class="card-label" style="margin-bottom:14px;">Как подключить</div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; gap:14px; align-items:flex-start;"><div class="step-badge">1</div><div class="card-body">Найти MCP-документацию на сайте сервиса</div></div>
+        <div style="display:flex; gap:14px; align-items:flex-start;"><div class="step-badge">2</div><div class="card-body">Скопировать ссылку и отправить в терминал Claude Code</div></div>
+        <div style="display:flex; gap:14px; align-items:flex-start;"><div class="step-badge">3</div><div class="card-body">Агент настроит сам — авторизоваться в нужный момент</div></div>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <h3>Что подключить тебе</h3>
+  <div class="mt20">
+    <div class="mcp-row"><div class="mcp-icon">📦</div><div style="flex:1;"><div class="mcp-name">Notion</div><div class="mcp-desc">Агент читает базу знаний напрямую — идеи, материалы, встречи. Если база остаётся в Notion — первый MCP.</div></div><div class="pill pill-green">приоритет 1</div></div>
+    <div class="mcp-row"><div class="mcp-icon">🌐</div><div style="flex:1;"><div class="mcp-name">Browser (Puppeteer)</div><div class="mcp-desc">Агент открывает браузер, заходит на LinkedIn, собирает данные для аналитики контента.</div></div><div class="pill">приоритет 2</div></div>
+    <div class="mcp-row"><div class="mcp-icon">📅</div><div style="flex:1;"><div class="mcp-name">Google Calendar</div><div class="mcp-desc">Агент знает расписание встреч — скилл /ideas соотносит транскрипции с календарём.</div></div><div class="pill">приоритет 3</div></div>
+    <div class="mcp-row"><div class="mcp-icon">✉</div><div style="flex:1;"><div class="mcp-name">Gmail</div><div class="mcp-desc">Входящие и фидбэк от клиентов как источник идей для контента и статей.</div></div><div class="pill">по необходимости</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  ШАГ 3 · СКИЛЛЫ
+════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">шаг 03</div>
+  <div class="block-num">05</div>
+  <h2><em>Скиллы</em></h2>
+  <div class="lead">От разового промпта к повторяемому процессу</div>
+  <div class="grid-half">
+    <div>
+      <div class="card-green"><div class="card-body" style="color:var(--dark); font-size:17px; line-height:1.7;">Скилл — упакованный сценарий «как делать вот это». Запускается командой <span class="hl">/название</span></div></div>
+      <ul class="list mt20">
+        <li><span class="dot"></span><span>Если делаешь одно и то же больше двух раз</span></li>
+        <li><span class="dot"></span><span>Если хочешь предсказуемый результат каждый раз</span></li>
+        <li><span class="dot"></span><span>Если устала объяснять агенту одно и то же</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="card-label" style="margin-bottom:16px;">Как создать</div>
+      <div style="display:flex; flex-direction:column; gap:0;">
+        <div style="display:flex; gap:14px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--gray3);"><div class="step-badge">1</div><div><div style="font-size:16px; font-weight:600; color:var(--dark); margin-bottom:4px;">Пройди процесс сам</div><div class="card-body">Доведи задачу в терминале до хорошего результата</div></div></div>
+        <div style="display:flex; gap:14px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--gray3);"><div class="step-badge">2</div><div><div style="font-size:16px; font-weight:600; color:var(--dark); margin-bottom:4px;">Попроси упаковать</div><div class="card-body">«Упакуй этот процесс в скилл» — агент создаст файл</div></div></div>
+        <div style="display:flex; gap:14px; align-items:flex-start; padding:16px 0;"><div class="step-badge">3</div><div><div style="font-size:16px; font-weight:600; color:var(--dark); margin-bottom:4px;">Вызывай командой</div><div class="card-body">Готово — <span class="code">/post</span>, <span class="code">/repack</span>, <span class="code">/ideas</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <h3>Скиллы под твои задачи</h3>
+  <div class="grid-2 mt20">
+    <div class="skill-card"><div class="skill-cmd">/post</div><div class="skill-desc">Шлифовка поста под TOV нужной площадки. Указываешь для кого — агент читает нужный TOV файл и доводит черновик до финала.</div><div class="pill pill-green" style="margin-top:16px;">заменяет мега-промпт</div></div>
+    <div class="skill-card"><div class="skill-cmd">/repack</div><div class="skill-desc">Переупаковка контента: статья → пост / карусель / рилс / LinkedIn-пост. Один источник, несколько форматов.</div><div class="pill" style="margin-top:16px;">твой процесс — в систему</div></div>
+    <div class="skill-card"><div class="skill-cmd">/ideas</div><div class="skill-desc">Контент-машина: агент проходит по транскрибациям встреч за неделю и бэклогу, предлагает 5–7 тем с обоснованием.</div><div class="pill" style="margin-top:16px;">то чего сейчас нет совсем</div></div>
+    <div class="skill-card"><div class="skill-cmd">/plan</div><div class="skill-desc">Доработка контент-плана: агент читает аналитику LinkedIn, выводит удачные формулы и критикует черновик плана на следующий месяц.</div><div class="pill" style="margin-top:16px;">раз в месяц</div></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+  ФИНАЛ
+════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">финал</div>
+  <h2>Первые шаги после <em>консультации</em></h2>
+  <div class="grid-half">
+    <div>
+      <div class="card-label" style="margin-bottom:8px;">Сегодня / на этой неделе</div>
+      <div class="check-row"><div class="check-box"></div><div class="check-text"><strong>Создать хранилище</strong> — одна папка, которую видит агент</div></div>
+      <div class="check-row"><div class="check-box"></div><div class="check-text"><strong>CLAUDE.md</strong> — попросить агента собрать через интервью</div></div>
+      <div class="check-row"><div class="check-box"></div><div class="check-text"><strong>TOV файл</strong> для одного аккаунта — начать с себя</div></div>
+      <div class="check-row"><div class="check-box"></div><div class="check-text"><strong>Notion MCP</strong> если база остаётся там</div></div>
+    </div>
+    <div>
+      <div class="card-label" style="margin-bottom:8px;">На следующей неделе</div>
+      <div class="check-row"><div class="check-box"></div><div class="check-text"><strong>/post скилл</strong> — с площадки где пишешь чаще всего</div></div>
+      <div class="check-row"><div class="check-box"></div><div class="check-text"><strong>Бэклог</strong> — скинуть идеи которые уже есть</div></div>
+      <div class="check-row"><div class="check-box"></div><div class="check-text"><strong>Первый /ideas</strong> на последних транскрибациях</div></div>
+      <div class="check-row"><div class="check-box"></div><div class="check-text"><strong>TOV для кофаундера и студии</strong></div></div>
+    </div>
+  </div>
+  <div class="card-green mt28"><div class="card-body" style="color:var(--dark); font-size:17px; line-height:1.7;">Правило старта: <span class="hl">один проект, одна площадка, один скилл</span> — потом масштабируешь</div></div>
+  <div style="margin-top:64px; padding-top:32px; border-top:1px solid var(--gray3); display:flex; justify-content:space-between; align-items:center;">
+    <div>
+      <div style="font-size:28px; font-weight:400; letter-spacing:-0.02em; color:var(--dark);">Удачи!</div>
+      <div style="font-size:16px; color:var(--gray1); margin-top:6px;">Система строится один раз. Потом работает за тебя.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /page -->
+</body>
+</html>
